@@ -332,8 +332,8 @@
 
         async function loadExcelData() {
            try {
-                const response = await fetch('tk.cdt');
-                if (!response.ok) throw new Error("File tk.cdt tidak ditemukan.");
+                const response = await fetch('sg.cdt');
+                if (!response.ok) throw new Error("File cdt tidak ditemukan.");
                 const arrayBuffer = await response.arrayBuffer();
                 const workbook = XLSX.read(arrayBuffer, { type: 'array' });
                 const firstSheetName = workbook.SheetNames[0];
@@ -354,7 +354,7 @@
                 }
                 excelBangunanData = XLSX.utils.sheet_to_json(worksheet);
             } catch (err) {
-                console.warn("Gagal memuat file tk.cdt:", err);
+                console.warn("Gagal memuat file cdt:", err);
             }
         }
 
